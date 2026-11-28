@@ -1,0 +1,47 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "a5e39799-96ff-9916-4399-13edbdd82ea6",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "sessionTag": "silver_layer"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Yellow Taxi Silver Transform",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "791058bf-c9e2-a77c-4b96-b7c39ceb6405",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "sessionTag": "silver_layer"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Green Taxi Silver Transform",
+        "dependsOn": [
+          {
+            "activity": "Yellow Taxi Silver Transform",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

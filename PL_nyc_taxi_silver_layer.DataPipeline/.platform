@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_nyc_taxi_silver_layer"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ec8553fb-edd5-9b5d-4731-b829fc0f6146"
+  }
+}

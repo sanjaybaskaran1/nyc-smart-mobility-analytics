@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_nyx_yellow_taxi_silver_layer_transformation_referrence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "86fc022b-3ee0-8f48-4667-0e66d4346c9a"
+  }
+}
