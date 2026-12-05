@@ -1,0 +1,33 @@
+relationship caa7cbb9-2cde-8d7e-8b38-049ac806e8dc
+	fromColumn: fact_taxi_trips.pickup_date_key
+	toColumn: dim_date.date_key
+
+relationship ba264401-2f84-f298-1257-08c419ebe03d
+	isActive: false
+	fromColumn: fact_taxi_trips.dropoff_date_key
+	toColumn: dim_date.date_key
+
+relationship rel_fact_pickup_location
+	fromColumn: fact_taxi_trips.pickup_location_key
+	toColumn: dim_pickup_location.pickup_location_key
+
+relationship rel_fact_dropoff_location
+	fromColumn: fact_taxi_trips.dropoff_location_key
+	toColumn: dim_dropoff_location.dropoff_location_key
+
+relationship rel_fact_vendor
+	fromColumn: fact_taxi_trips.vendor_key
+	toColumn: dim_vendor.vendor_key
+
+relationship rel_fact_payment_type
+	fromColumn: fact_taxi_trips.payment_type_key
+	toColumn: dim_payment_type.payment_type_key
+
+relationship rel_fact_taxi_type
+	fromColumn: fact_taxi_trips.taxi_type_key
+	toColumn: dim_taxi_type.taxi_type_key
+
+relationship rel_fact_trip_type
+	fromColumn: fact_taxi_trips.trip_type_key
+	toColumn: dim_trip_type.trip_type_key
+

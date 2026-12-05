@@ -1,0 +1,33 @@
+table dim_trip_type
+	lineageTag: 416d5e73-60f4-4de5-9249-7c16010a4059
+	sourceLineageTag: [gold].[dim_trip_type]
+
+	column trip_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1c64140-b3a6-4411-bb9e-b9df7a997d62
+		sourceLineageTag: trip_type_key
+		summarizeBy: sum
+		sourceColumn: trip_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_type_name
+		dataType: string
+		lineageTag: 3395c288-c717-4b57-943b-a97b595fd28e
+		sourceLineageTag: trip_type_name
+		summarizeBy: none
+		sourceColumn: trip_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_trip_type = entity
+		mode: directLake
+		source
+			entityName: dim_trip_type
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_nyc_taxi'
+

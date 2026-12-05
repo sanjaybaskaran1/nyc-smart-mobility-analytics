@@ -1,0 +1,33 @@
+table dim_vendor
+	lineageTag: 2005ca2a-5258-4dff-832d-69ea7503ddd4
+	sourceLineageTag: [gold].[dim_vendor]
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4009ce1-fd6b-47f4-ba5f-bd222ab74189
+		sourceLineageTag: vendor_key
+		summarizeBy: sum
+		sourceColumn: vendor_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: cd7bc198-3e41-4899-b25f-97de758deed6
+		sourceLineageTag: vendor_name
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_vendor = entity
+		mode: directLake
+		source
+			entityName: dim_vendor
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_nyc_taxi'
+

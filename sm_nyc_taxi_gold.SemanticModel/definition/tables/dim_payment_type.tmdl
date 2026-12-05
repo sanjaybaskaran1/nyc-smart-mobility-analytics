@@ -1,0 +1,33 @@
+table dim_payment_type
+	lineageTag: 9c46a8c7-6526-419f-a909-7864674c1841
+	sourceLineageTag: [gold].[dim_payment_type]
+
+	column payment_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8cb93160-8a85-4dd0-9c65-10984db8a602
+		sourceLineageTag: payment_type_key
+		summarizeBy: sum
+		sourceColumn: payment_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type_name
+		dataType: string
+		lineageTag: c2c8e0ff-8133-4964-a1f3-db93dd1b10cc
+		sourceLineageTag: payment_type_name
+		summarizeBy: none
+		sourceColumn: payment_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_payment_type = entity
+		mode: directLake
+		source
+			entityName: dim_payment_type
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_nyc_taxi'
+

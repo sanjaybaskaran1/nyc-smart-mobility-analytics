@@ -1,0 +1,51 @@
+table dim_pickup_location
+	lineageTag: 75d984e3-947f-47de-bb84-241ea3851702
+	sourceLineageTag: [gold].[dim_pickup_location]
+
+	column pickup_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 616d5660-4633-421e-9556-c4d3649fd96b
+		sourceLineageTag: pickup_location_key
+		summarizeBy: sum
+		sourceColumn: pickup_location_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickup_borough
+		dataType: string
+		lineageTag: ae310f64-3662-4ea0-84d2-2f5a710b135f
+		sourceLineageTag: pickup_borough
+		summarizeBy: none
+		sourceColumn: pickup_borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickup_zone
+		dataType: string
+		lineageTag: 03582874-e81b-49bb-8a06-45a6099a7641
+		sourceLineageTag: pickup_zone
+		summarizeBy: none
+		sourceColumn: pickup_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickup_service_zone
+		dataType: string
+		lineageTag: bf80d8a1-f0a7-434c-bffa-b2d0a2500c0a
+		sourceLineageTag: pickup_service_zone
+		summarizeBy: none
+		sourceColumn: pickup_service_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_pickup_location = entity
+		mode: directLake
+		source
+			entityName: dim_pickup_location
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_nyc_taxi'
+

@@ -1,0 +1,33 @@
+table dim_taxi_type
+	lineageTag: 1c24e9f7-2a73-42d1-a493-6557e680d85c
+	sourceLineageTag: [gold].[dim_taxi_type]
+
+	column taxi_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d7423931-0a54-4168-b0e6-056241b28c37
+		sourceLineageTag: taxi_type_key
+		summarizeBy: sum
+		sourceColumn: taxi_type_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxi_type_name
+		dataType: string
+		lineageTag: 69733a5b-881b-4c26-bc73-82ce0b9a16fe
+		sourceLineageTag: taxi_type_name
+		summarizeBy: none
+		sourceColumn: taxi_type_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_taxi_type = entity
+		mode: directLake
+		source
+			entityName: dim_taxi_type
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_nyc_taxi'
+

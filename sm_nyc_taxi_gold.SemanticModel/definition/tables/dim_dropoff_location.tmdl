@@ -1,0 +1,51 @@
+table dim_dropoff_location
+	lineageTag: cc61fe95-5aee-4a17-85e5-b83b1b956213
+	sourceLineageTag: [gold].[dim_dropoff_location]
+
+	column dropoff_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e7924c05-f24b-4e8a-9130-0125cc467879
+		sourceLineageTag: dropoff_location_key
+		summarizeBy: sum
+		sourceColumn: dropoff_location_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dropoff_borough
+		dataType: string
+		lineageTag: 5de033c1-b851-4327-b4bf-5fa0396f1e60
+		sourceLineageTag: dropoff_borough
+		summarizeBy: none
+		sourceColumn: dropoff_borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column dropoff_zone
+		dataType: string
+		lineageTag: b87d923d-dbac-49c1-b31e-6be3c460581a
+		sourceLineageTag: dropoff_zone
+		summarizeBy: none
+		sourceColumn: dropoff_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column dropoff_service_zone
+		dataType: string
+		lineageTag: 686b2207-f2f9-4bb6-abe1-cece708d2464
+		sourceLineageTag: dropoff_service_zone
+		summarizeBy: none
+		sourceColumn: dropoff_service_zone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_dropoff_location = entity
+		mode: directLake
+		source
+			entityName: dim_dropoff_location
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_nyc_taxi'
+

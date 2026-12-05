@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "246a566ec47e3ec30009",
+  "displayName": "Revenue & Payments",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

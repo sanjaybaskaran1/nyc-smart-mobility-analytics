@@ -720,3 +720,141 @@ print("dim_trip_type loaded")
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+#creating fact table
+spark.sql("""
+CREATE TABLE IF NOT EXISTS gold.fact_taxi_trips (
+    trip_id                 BIGINT     NOT NULL,
+    pickup_date_key         INT        NOT NULL,
+    dropoff_date_key        INT        NOT NULL,
+    pickup_location_key     INT        NOT NULL,
+    dropoff_location_key    INT        NOT NULL,
+    vendor_key              INT        NOT NULL,
+    payment_type_key        INT        NOT NULL,
+    taxi_type_key           INT        NOT NULL,
+    trip_type_key           INT        NOT NULL,
+    pickup_datetime         TIMESTAMP,
+    dropoff_datetime        TIMESTAMP,
+    ratecode_id             INT,
+    store_and_fwd_flag      STRING,
+    passenger_count         INT,
+    trip_distance           DOUBLE,
+    trip_duration_minutes   DOUBLE,
+    fare_amount             DOUBLE,
+    extra                   DOUBLE,
+    mta_tax                 DOUBLE,
+    tip_amount              DOUBLE,
+    tolls_amount            DOUBLE,
+    improvement_surcharge   DOUBLE,
+    congestion_surcharge    DOUBLE,
+    cbd_congestion_fee      DOUBLE,
+    airport_fee             DOUBLE,
+    ehail_fee               DOUBLE,
+    total_amount            DOUBLE,
+    file_id                 STRING,
+    load_ts                 TIMESTAMP
+)
+USING DELTA
+""")
+
+display(spark.sql("DESCRIBE gold.fact_taxi_trips"))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.sql("""
+INSERT OVERWRITE gold.fact_taxi_trips
+WITH trips AS (
+
+    -- Yellow: trip_type does not apply to a medallion trip, so -1 is correct,
+    -- not a missing value. ehail_fee does not exist on yellow at all.
+    SELECT
+        CAST(1 AS INT)                      AS taxi_type_key,
+        CAST(-1 AS INT)                     AS trip_type_raw,
+        VendorID,
+        tpep_pickup_datetime                AS pickup_datetime,
+        tpep_dropoff_datetime               AS dropoff_datetime,
+        PULocationID, DOLocationID, payment_type, RatecodeID,
+        store_and_fwd_flag, passenger_count, trip_distance,
+        fare_amount, extra, mta_tax, tip_amount, tolls_amount,
+        improvement_surcharge, congestion_surcharge, cbd_congestion_fee,
+        Airport_fee                         AS airport_fee,
+        CAST(NULL AS DOUBLE)                AS ehail_fee,
+        total_amount, file_id, load_ts
+    FROM silver.yellow_taxi_trips
+
+    UNION ALL
+
+    SELECT
+        CAST(2 AS INT)                      AS taxi_type_key,
+        CAST(trip_type AS INT)              AS trip_type_raw,
+        VendorID,
+        lpep_pickup_datetime                AS pickup_datetime,
+        lpep_dropoff_datetime               AS dropoff_datetime,
+        PULocationID, DOLocationID, payment_type, RatecodeID,
+        store_and_fwd_flag, passenger_count, trip_distance,
+        fare_amount, extra, mta_tax, tip_amount, tolls_amount,
+        improvement_surcharge, congestion_surcharge, cbd_congestion_fee,
+        CAST(NULL AS DOUBLE)                AS airport_fee,
+        ehail_fee,
+        total_amount, file_id, load_ts
+    FROM silver.green_taxi_trips
+)
+SELECT
+    MONOTONICALLY_INCREASING_ID()                           AS trip_id,
+
+    CAST(DATE_FORMAT(pickup_datetime,  'yyyyMMdd') AS INT)  AS pickup_date_key,
+    CAST(DATE_FORMAT(dropoff_datetime, 'yyyyMMdd') AS INT)  AS dropoff_date_key,
+
+    COALESCE(CAST(PULocationID AS INT), -1)                 AS pickup_location_key,
+    COALESCE(CAST(DOLocationID AS INT), -1)                 AS dropoff_location_key,
+    COALESCE(CAST(VendorID     AS INT), -1)                 AS vendor_key,
+    COALESCE(CAST(payment_type AS INT), -1)                 AS payment_type_key,
+    taxi_type_key,
+    COALESCE(trip_type_raw,             -1)                 AS trip_type_key,
+
+    pickup_datetime,
+    dropoff_datetime,
+    COALESCE(CAST(RatecodeID AS INT), -1)                   AS ratecode_id,
+    store_and_fwd_flag,
+
+    CAST(passenger_count AS INT)                            AS passenger_count,
+    CAST(trip_distance   AS DOUBLE)                         AS trip_distance,
+    ROUND(
+        (UNIX_TIMESTAMP(dropoff_datetime)
+       - UNIX_TIMESTAMP(pickup_datetime)) / 60.0, 2)        AS trip_duration_minutes,
+
+    CAST(fare_amount           AS DOUBLE)                   AS fare_amount,
+    CAST(extra                 AS DOUBLE)                   AS extra,
+    CAST(mta_tax               AS DOUBLE)                   AS mta_tax,
+    CAST(tip_amount            AS DOUBLE)                   AS tip_amount,
+    CAST(tolls_amount          AS DOUBLE)                   AS tolls_amount,
+    CAST(improvement_surcharge AS DOUBLE)                   AS improvement_surcharge,
+    CAST(congestion_surcharge  AS DOUBLE)                   AS congestion_surcharge,
+    CAST(cbd_congestion_fee    AS DOUBLE)                   AS cbd_congestion_fee,
+    CAST(airport_fee           AS DOUBLE)                   AS airport_fee,
+    CAST(ehail_fee             AS DOUBLE)                   AS ehail_fee,
+    CAST(total_amount          AS DOUBLE)                   AS total_amount,
+
+    file_id,
+    load_ts
+
+FROM trips
+""")
+
+print("fact_taxi_trips loaded")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
